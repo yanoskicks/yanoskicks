@@ -87,30 +87,30 @@
 </head>
 <body class="text-dark antialiased selection:bg-brand selection:text-white flex flex-col min-h-screen">
 
-  <!-- Header / Nav -->
-  <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur-md border-b border-dark/10 transition-all duration-300" id="header">
+  <!-- Header / Nav (Sticky removed, Mobile layout fixed) -->
+  <header class="bg-cream/95 border-b border-dark/10" id="header">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-      <div class="flex items-center justify-between h-24 md:h-28">
+      <div class="flex items-center justify-between h-16 sm:h-20 md:h-28">
         
         <!-- Left: Desktop Nav -->
-        <nav class="hidden md:flex items-center gap-8 text-[10px] uppercase tracking-[0.2em] font-bold text-dark/70 flex-1">
+        <nav class="hidden md:flex items-center gap-8 text-[10px] uppercase tracking-[0.2em] font-bold text-dark/70 flex-1 relative z-20">
           <a href="#catalogue" class="hover:text-dark transition-colors relative after:content-[''] after:absolute after:-bottom-1.5 after:left-0 after:w-0 after:h-[1px] after:bg-dark hover:after:w-full after:transition-all after:duration-300">Shop</a>
           <a href="#how-it-works" class="hover:text-dark transition-colors relative after:content-[''] after:absolute after:-bottom-1.5 after:left-0 after:w-0 after:h-[1px] after:bg-dark hover:after:w-full after:transition-all after:duration-300">The Process</a>
         </nav>
 
-        <!-- Center: Brand (Perfectly Centered) -->
-        <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center">
+        <!-- Center/Left: Brand (Left on mobile, perfectly centered on desktop) -->
+        <div class="flex items-center justify-start md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 z-10 shrink-0">
           <a href="#" class="flex items-center group">
-            <div class="h-20 md:h-24 w-auto mix-blend-multiply">
+            <div class="h-10 sm:h-14 md:h-24 w-auto mix-blend-multiply">
               <img class="h-full w-auto object-contain transition-transform duration-500 group-hover:scale-105" src="./Yanoslogo.jpg" alt="Yanos Kicks Logo" onerror="this.onerror=function(){this.onerror=null; this.src='./Yanoslogo.jpeg'}; this.src='./Yanoslogo.png';" />
             </div>
           </a>
         </div>
 
         <!-- Right: CTA -->
-        <div class="flex items-center justify-end gap-8 flex-1">
+        <div class="flex items-center justify-end gap-4 sm:gap-8 md:flex-1 relative z-20 shrink-0">
           <a href="#faq" class="hidden md:block text-[10px] uppercase tracking-[0.2em] font-bold text-dark/70 hover:text-dark transition-colors relative after:content-[''] after:absolute after:-bottom-1.5 after:left-0 after:w-0 after:h-[1px] after:bg-dark hover:after:w-full after:transition-all after:duration-300">FAQ</a>
-          <a href="https://wa.me/message/QSXVPANGMQIHP1" target="_blank" class="inline-flex items-center justify-center gap-2 px-5 py-3 md:px-8 md:py-3.5 bg-brand text-white text-[9px] md:text-[11px] uppercase tracking-[0.2em] font-bold border border-brand hover:bg-dark hover:border-dark transition-all duration-500">
+          <a href="https://wa.me/message/QSXVPANGMQIHP1" target="_blank" class="inline-flex items-center justify-center gap-2 px-3 py-2 sm:px-5 sm:py-3 md:px-8 md:py-3.5 bg-brand text-white text-[8px] sm:text-[9px] md:text-[11px] uppercase tracking-[0.1em] md:tracking-[0.2em] font-bold border border-brand hover:bg-dark hover:border-dark transition-all duration-500 whitespace-nowrap">
             Chat To Us
           </a>
         </div>
@@ -175,14 +175,14 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-12 divide-y md:divide-y-0 md:divide-x divide-dark/10">
           <div class="md:pr-12 pt-8 md:pt-0">
             <h3 class="font-serif text-xl text-dark mb-3">Fast Nationwide Delivery</h3>
-            <p class="text-sm text-dark/60 font-light leading-relaxed">Swift 2-4 working day delivery anywhere in SA. Choose between Courier Guy direct-to-door or discreet PUDO locker collection.</p>
+            <p class="text-sm text-dark/60 font-light leading-relaxed">Swift 2-4 working day standard delivery anywhere in SA, or choose <strong>Overnight Delivery</strong> for an extra R89 per sneaker. We use Courier Guy direct-to-door or discreet PUDO lockers.</p>
           </div>
           <div class="md:px-12 pt-8 md:pt-0">
             <h3 class="font-serif text-xl text-dark mb-3">100% Quality Guaranteed</h3>
             <p class="text-sm text-dark/60 font-light leading-relaxed">Your satisfaction is our top priority. We easily refund or exchange if you are unhappy with your order for any reason! Safe payments to a registered business.</p>
           </div>
           <div class="md:pl-12 pt-8 md:pt-0">
-            <h3 class="font-serif text-xl text-dark mb-3">Personalized VIP Service</h3>
+            <h3 class="font-serif text-xl text-dark mb-3">Personalised Service</h3>
             <p class="text-sm text-dark/60 font-light leading-relaxed">Not sure about your size? Need a specific pair? Chat with us directly on WhatsApp or IG for sizing advice and stock checks.</p>
           </div>
         </div>
@@ -202,7 +202,7 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-x-12 gap-y-16">
           <div class="relative group">
             <div class="text-brand font-serif text-6xl mb-6 opacity-50 group-hover:opacity-100 transition-opacity">01</div>
-            <h3 class="text-lg font-bold uppercase tracking-widest mb-3">Find Your Heat</h3>
+            <h3 class="text-lg font-bold uppercase tracking-widest mb-3">Find Your Pair</h3>
             <p class="text-cream/60 font-light text-sm leading-relaxed">Browse our live catalogue below. Use the filters to search by brand, model, or price to find exactly what you're looking for.</p>
           </div>
           <div class="relative group">
@@ -289,8 +289,8 @@
           </div>
         </div>
 
-        <!-- Catalogue Grid -->
-        <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-10"></div>
+        <!-- Catalogue Grid (Updated for 2 columns on mobile) -->
+        <div id="grid" class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-3 gap-y-6 sm:gap-x-6 sm:gap-y-10"></div>
 
         <!-- Empty State -->
         <div id="empty" class="hidden py-32 text-center bg-white border border-dark/10 mt-8 shadow-sm">
@@ -329,7 +329,7 @@
               </span>
             </summary>
             <div class="pb-6 text-dark/60 font-light text-sm leading-relaxed">
-              Once your payment clears, we pack and ship within 24 hours. Delivery via Postnet or Courier Guy (to your door or a PUDO locker) usually takes 2-4 working days anywhere in SA.
+              Once your payment clears, we pack and ship within 24 hours. Standard delivery via Postnet or Courier Guy (to your door or a PUDO locker) usually takes 2-4 working days anywhere in SA. In a rush? We also offer an <strong>Overnight Delivery</strong> option for an additional R89 per sneaker.
             </div>
           </details>
 
@@ -341,7 +341,7 @@
               </span>
             </summary>
             <div class="pb-6 text-dark/60 font-light text-sm leading-relaxed">
-              Yes! Like we said, your satisfaction is guaranteed. We fully support refunds and size exchanges within 7 days of receiving your order, as long as the sneakers are unworn and in their original packaging. Standard shipping fees apply.
+              Yes! Like we said, your satisfaction is guaranteed. We fully support refunds and size exchanges within 30 days of receiving your order, as long as the sneakers are unworn and in their original packaging. Standard shipping fees apply.
             </div>
           </details>
           
@@ -406,16 +406,16 @@
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-16">
         
         <div class="lg:col-span-2">
-          <h2 class="text-4xl md:text-5xl font-amoresa tracking-tight mb-6">Yanos Kicks</h2>
+          <h2 class="text-3xl font-serif font-black tracking-tight uppercase mb-6">Yanos Kicks</h2>
           <p class="text-cream/50 max-w-md mb-8 font-light text-sm leading-relaxed">
             Bringing you the best selection of premium sneakers in Mzansi. Unmatched quality, secure shopping, and top-tier customer service from order to unboxing.
           </p>
-          <div class="flex items-center gap-4">
-            <a href="https://wa.me/message/QSXVPANGMQIHP1" target="_blank" class="w-12 h-12 border border-cream/20 flex items-center justify-center hover:bg-brand hover:border-brand transition-colors text-cream">
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          <div class="flex items-center gap-6">
+            <a href="https://wa.me/message/QSXVPANGMQIHP1" target="_blank" class="w-14 h-14 md:w-16 md:h-16 rounded-2xl bg-[#25D366] flex items-center justify-center hover:-translate-y-1 hover:shadow-[0_10px_20px_rgba(37,211,102,0.25)] transition-all duration-300 text-white">
+              <svg class="w-7 h-7 md:w-8 md:h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
             </a>
-            <a href="https://www.instagram.com/yanoskicks_za" target="_blank" class="w-12 h-12 border border-cream/20 flex items-center justify-center hover:bg-cream hover:text-dark transition-colors text-cream">
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            <a href="https://www.instagram.com/yanoskicks_za" target="_blank" class="w-14 h-14 md:w-16 md:h-16 rounded-2xl bg-gradient-to-tr from-[#f58529] via-[#dd2a7b] to-[#8134af] flex items-center justify-center hover:-translate-y-1 hover:shadow-[0_10px_20px_rgba(221,42,123,0.3)] transition-all duration-300 text-white">
+              <svg class="w-7 h-7 md:w-8 md:h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
             </a>
           </div>
         </div>
@@ -434,7 +434,7 @@
           <ul class="space-y-4 font-light text-sm text-cream/80">
             <li class="flex items-center gap-3">
               <span class="w-1.5 h-1.5 rounded-full bg-brand"></span>
-              Mon - Sat: 9am - 6pm
+              Mon - Sun: 6am - 11pm
             </li>
             <li class="flex items-center gap-3">
               <span class="w-1.5 h-1.5 rounded-full bg-brand"></span>
@@ -444,9 +444,8 @@
         </div>
       </div>
       
-      <div class="pt-8 border-t border-cream/10 flex flex-col md:flex-row items-center justify-between gap-4 text-[10px] font-medium uppercase tracking-[0.1em] text-cream/40">
-        <p>© 2024 Yanos Kicks. All rights reserved.</p>
-        <div id="buildInfo">Loading framework...</div>
+      <div class="pt-8 border-t border-cream/10 flex flex-col items-center justify-center gap-4 text-[10px] font-medium uppercase tracking-[0.1em] text-cream/40 text-center">
+        <p>© 2026 Yanos Kicks. All rights reserved.</p>
       </div>
     </div>
   </footer>
@@ -506,7 +505,6 @@
       resultsHint: document.getElementById("resultsHint"),
       clearBtn: document.getElementById("clearBtn"),
       emptyClearBtn: document.getElementById("emptyClearBtn"),
-      buildInfo: document.getElementById("buildInfo"),
       heroCount: document.getElementById("heroCount"),
 
       modal: document.getElementById("modal"),
@@ -524,7 +522,6 @@
       els.countPill.textContent = "Offline Mode";
       els.resultsHint.textContent = "Data connection severed.";
       els.resultsHint.classList.remove("hidden");
-      if (els.buildInfo) els.buildInfo.textContent = "Index Unavailable";
     });
 
     async function boot() {
@@ -532,14 +529,6 @@
       await loadCatalog();
       hydrateFilters();
       applyAndRender();
-      
-      window.addEventListener('scroll', () => {
-        if (window.scrollY > 20) {
-          els.header.classList.add('shadow-sm', 'bg-cream/95');
-        } else {
-          els.header.classList.remove('shadow-sm', 'bg-cream/95');
-        }
-      });
     }
 
     function wireEvents() {
@@ -610,9 +599,6 @@
       state.categories = unique(state.items.map((x) => x.category)).sort(alpha);
       state.models = unique(state.items.map((x) => x.model)).sort(alpha);
 
-      const build = data.build || {};
-      const stamp = build.generatedAt ? `Updated: ${new Date(build.generatedAt).toLocaleDateString()}` : "Preview Catalog";
-      if (els.buildInfo) els.buildInfo.textContent = stamp;
       if (els.heroCount) els.heroCount.textContent = `${state.items.length || 0}`;
     }
 
@@ -708,18 +694,19 @@
       const priceText = item.price ? formatZar(item.price) : "POA";
       const categoryText = item.category || "Uncategorized";
 
+      // Mobile responsive padding and text sizing applied to the cards
       el.innerHTML = `
-        <div class="relative w-full aspect-[4/5] bg-[#FDFDFD] flex items-center justify-center p-8 overflow-hidden border-b border-dark/5">
+        <div class="relative w-full aspect-[4/5] bg-[#FDFDFD] flex items-center justify-center p-4 sm:p-8 overflow-hidden border-b border-dark/5">
           <img class="w-full h-full object-contain mix-blend-multiply" src="${escapeAttr(item.cover)}" alt="${escapeAttr(title)}" loading="lazy" />
-          <div class="absolute top-4 left-4 z-10">
-             <span class="inline-block text-dark text-[9px] font-bold uppercase tracking-[0.2em] bg-white/90 backdrop-blur px-2 py-1 border border-dark/10">${escapeHtml(categoryText)}</span>
+          <div class="absolute top-2 left-2 sm:top-4 sm:left-4 z-10">
+             <span class="inline-block text-dark text-[7px] sm:text-[9px] font-bold uppercase tracking-[0.2em] bg-white/90 backdrop-blur px-1.5 py-0.5 sm:px-2 sm:py-1 border border-dark/10">${escapeHtml(categoryText)}</span>
           </div>
         </div>
-        <div class="p-6 flex-grow flex flex-col bg-white">
-          <h3 class="text-xl font-serif text-dark leading-tight group-hover:text-brand transition-colors mb-1.5">${escapeHtml(title)}</h3>
-          <p class="text-[11px] font-light text-dark/50 uppercase tracking-wider line-clamp-2 mb-6">${escapeHtml(subtitle || "—")}</p>
-          <div class="mt-auto flex items-center justify-center border-t border-dark/5 pt-4">
-             <span class="text-[15px] font-serif italic text-dark/80 tracking-wide">${escapeHtml(priceText)}</span>
+        <div class="p-3 sm:p-6 flex-grow flex flex-col bg-white">
+          <h3 class="text-sm sm:text-xl font-serif text-dark leading-tight group-hover:text-brand transition-colors mb-1 sm:mb-1.5 truncate">${escapeHtml(title)}</h3>
+          <p class="text-[9px] sm:text-[11px] font-light text-dark/50 uppercase tracking-wider line-clamp-1 sm:line-clamp-2 mb-3 sm:mb-6">${escapeHtml(subtitle || "—")}</p>
+          <div class="mt-auto flex items-center justify-center border-t border-dark/5 pt-3 sm:pt-4">
+             <span class="text-[14px] sm:text-[18px] font-serif italic font-medium text-dark/90 tracking-wide">${escapeHtml(priceText)}</span>
           </div>
         </div>
       `;
@@ -740,8 +727,8 @@
             <span class="font-bold font-sans text-[10px] tracking-[0.2em] uppercase block mb-1 text-dark/50">${escapeHtml(item.brand)}</span> 
             ${escapeHtml(prettyModel(item.model))} <span class="italic text-dark/60 ml-1 sm:ml-2 text-lg sm:text-xl">— ${escapeHtml(prettyLabel(item.colorway))}</span>
           </div>
-          <div class="shrink-0 sm:mr-2">
-             <span class="inline-block text-dark/90 font-serif italic text-xl sm:text-2xl tracking-wide">
+          <div class="shrink-0 sm:mr-2 mt-2 sm:mt-0">
+             <span class="inline-block text-dark/90 font-serif italic font-medium text-2xl sm:text-3xl tracking-wide">
                 ${escapeHtml(priceText)}
              </span>
           </div>
