@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yanos Kicks — Premium Sneaker Plug</title>
+  <meta name="description" content="South Africa's premium sneaker plug. Top-tier quality Nike and Adidas kicks." />
+  
+  <!-- Fonts: Playfair Display (Luxury Serif) & Inter (Clean Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&display=swap" rel="stylesheet" />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { 
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+            amoresa: ['Amoresa', 'Playfair Display', 'serif'],
+          },
+          colors: {
+            brand: {
+              DEFAULT: '#84a96e', // Matched exactly to the T-Rex skin green
+              dark: '#6b8c56',
+              light: '#f2f6ef',
+            },
+            dark: '#050505',
+            cream: '#FAF9F6', // Luxury off-white editorial background
+            gold: '#C5A059'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Styles -->
+  <style>
+    @font-face {
+      font-family: 'Amoresa';
+      src: local('Amoresa'), url('./Amoresa.ttf') format('truetype'), url('./Amoresa.woff2') format('woff2'), url('./Amoresa.otf') format('opentype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    body { background-color: #FAF9F6; }
+    
+    /* Custom Elegant Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #FAF9F6; border-left: 1px solid #eae8e1; }
+    ::-webkit-scrollbar-thumb { background: #050505; }
+    ::-webkit-scrollbar-thumb:hover { background: #84a96e; }
+
+    /* Modal Animation */
+    #modal { transition: opacity 0.4s ease, visibility 0.4s ease; }
+    #modal[aria-hidden="true"] { opacity: 0; visibility: hidden; pointer-events: none; }
+    #modal[aria-hidden="false"] { opacity: 1; visibility: visible; pointer-events: auto; }
+    
+    .modal-panel { transform: translateY(20px); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+    #modal[aria-hidden="false"] .modal-panel { transform: translateY(0); }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Luxury Monogram / Damier-style Pattern */
+    .monogram-bg {
+      background-color: #FAF9F6;
+      background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 3.333L36.667 20 20 36.667 3.333 20 20 3.333zM20 0L0 20l20 20 20-20L20 0z' fill='%23050505' fill-opacity='0.02' fill-rule='evenodd'/%3E%3C/svg%3E");
+    }
+    
+    /* Editorial Image Hover */
+    .editorial-img-wrap img { transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1); }
+    .editorial-img-wrap:hover img { transform: scale(1.08); }
+    
+    /* Thin elegant select arrow */
+    select {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23050505' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+      background-position: right 0.5rem center;
+      background-repeat: no-repeat;
+      background-size: 1.5em 1.5em;
+    }
+  </style>
+</head>
+<body class="text-dark antialiased selection:bg-brand selection:text-white flex flex-col min-h-screen">
+
+  <!-- Header / Nav -->
+  <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur-md border-b border-dark/10 transition-all duration-300" id="header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="flex items-center justify-between h-24 md:h-28">
+        
+        <!-- Left: Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-8 text-[10px] uppercase tracking-[0.2em] font-bold text-dark/70 flex-1">
+          <a href="#catalogue" class="hover:text-dark transition-colors relative after:content-[''] after:absolute after:-bottom-1.5 after:left-0 after:w-0 after:h-[1px] after:bg-dark hover:after:w-full after:transition-all after:duration-300">Shop</a>
+          <a href="#how-it-works" class="hover:text-dark transition-colors relative after:content-[''] after:absolute after:-bottom-1.5 after:left-0 after:w-0 after:h-[1px] after:bg-dark hover:after:w-full after:transition-all after:duration-300">The Process</a>
+        </nav>
+
+        <!-- Center: Brand (Perfectly Centered) -->
+        <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center">
+          <a href="#" class="flex items-center group">
+            <div class="h-20 md:h-24 w-auto mix-blend-multiply">
+              <img class="h-full w-auto object-contain transition-transform duration-500 group-hover:scale-105" src="./Yanoslogo.jpg" alt="Yanos Kicks Logo" onerror="this.onerror=function(){this.onerror=null; this.src='./Yanoslogo.jpeg'}; this.src='./Yanoslogo.png';" />
+            </div>
+          </a>
+        </div>
+
+        <!-- Right: CTA -->
+        <div class="flex items-center justify-end gap-8 flex-1">
+          <a href="#faq" class="hidden md:block text-[10px] uppercase tracking-[0.2em] font-bold text-dark/70 hover:text-dark transition-colors relative after:content-[''] after:absolute after:-bottom-1.5 after:left-0 after:w-0 after:h-[1px] after:bg-dark hover:after:w-full after:transition-all after:duration-300">FAQ</a>
+          <a href="https://wa.me/message/QSXVPANGMQIHP1" target="_blank" class="inline-flex items-center justify-center gap-2 px-5 py-3 md:px-8 md:py-3.5 bg-brand text-white text-[9px] md:text-[11px] uppercase tracking-[0.2em] font-bold border border-brand hover:bg-dark hover:border-dark transition-all duration-500">
+            Chat To Us
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow w-full">
+    
+    <!-- Editorial Hero Section -->
+    <section class="relative pt-20 pb-32 overflow-hidden monogram-bg border-b border-dark/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="flex flex-col items-center justify-center text-center max-w-4xl mx-auto">
+          
+          <!-- Hero Copy -->
+          <div class="w-full">
+            <div class="inline-flex items-center justify-center gap-3 mb-8">
+              <div class="h-[1px] w-8 sm:w-12 bg-brand"></div>
+              <span class="text-[10px] uppercase tracking-[0.25em] font-bold text-dark">Premium Sneaker Catalogue</span>
+              <div class="h-[1px] w-8 sm:w-12 bg-brand"></div>
+            </div>
+            
+            <h1 class="text-5xl sm:text-7xl lg:text-8xl font-serif font-black leading-[1.05] tracking-tight text-dark mb-6">
+              Find the perfect <br /> <span class="italic font-light text-dark/80">pair—fast.</span>
+            </h1>
+            
+            <p class="text-base sm:text-lg text-dark/70 mb-10 max-w-lg mx-auto leading-relaxed font-light">
+              Shopping with Yanos Kicks is as simple as 1, 2, 3 - Pick your sneakers, chat with us on WhatsApp or Instagram DM, then get your pair delivered via Postnet branch, home delivery, or Courier Guy PUDO lockers.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-5">
+              <a href="#catalogue" class="w-full sm:w-auto px-10 py-4 bg-dark text-white text-[11px] uppercase tracking-[0.2em] font-bold border border-dark hover:bg-cream hover:text-dark transition-colors duration-500 text-center">
+                Shop Catalogue
+              </a>
+            </div>
+
+            <!-- Minimalist Trust Indicators -->
+            <div class="mt-16 grid grid-cols-3 gap-8 border-t border-dark/10 pt-10 max-w-2xl mx-auto">
+              <div>
+                <p class="text-3xl font-serif text-dark" id="heroCount">—</p>
+                <p class="text-[9px] font-bold text-dark/50 uppercase tracking-[0.2em] mt-2">Pairs in Stock</p>
+              </div>
+              <div>
+                <p class="text-3xl font-serif text-dark">2-4</p>
+                <p class="text-[9px] font-bold text-dark/50 uppercase tracking-[0.2em] mt-2">Days Delivery</p>
+              </div>
+              <div>
+                <p class="text-3xl font-serif text-dark">100%</p>
+                <p class="text-[9px] font-bold text-dark/50 uppercase tracking-[0.2em] mt-2">Quality</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Value Proposition - Luxury Minimalist -->
+    <section class="py-20 bg-white border-b border-dark/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 divide-y md:divide-y-0 md:divide-x divide-dark/10">
+          <div class="md:pr-12 pt-8 md:pt-0">
+            <h3 class="font-serif text-xl text-dark mb-3">Fast Nationwide Delivery</h3>
+            <p class="text-sm text-dark/60 font-light leading-relaxed">Swift 2-4 working day delivery anywhere in SA. Choose between Courier Guy direct-to-door or discreet PUDO locker collection.</p>
+          </div>
+          <div class="md:px-12 pt-8 md:pt-0">
+            <h3 class="font-serif text-xl text-dark mb-3">100% Quality Guaranteed</h3>
+            <p class="text-sm text-dark/60 font-light leading-relaxed">Your satisfaction is our top priority. We easily refund or exchange if you are unhappy with your order for any reason! Safe payments to a registered business.</p>
+          </div>
+          <div class="md:pl-12 pt-8 md:pt-0">
+            <h3 class="font-serif text-xl text-dark mb-3">Personalized VIP Service</h3>
+            <p class="text-sm text-dark/60 font-light leading-relaxed">Not sure about your size? Need a specific pair? Chat with us directly on WhatsApp or IG for sizing advice and stock checks.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Process Funnel -->
+    <section id="how-it-works" class="py-24 bg-dark text-cream relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-cream/20 pb-8">
+          <div>
+            <h2 class="text-4xl md:text-5xl font-serif font-light mb-4">How to Secure Your Pair</h2>
+            <p class="text-cream/60 text-sm font-light uppercase tracking-widest">Fast. Simple. Secure.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-x-12 gap-y-16">
+          <div class="relative group">
+            <div class="text-brand font-serif text-6xl mb-6 opacity-50 group-hover:opacity-100 transition-opacity">01</div>
+            <h3 class="text-lg font-bold uppercase tracking-widest mb-3">Find Your Heat</h3>
+            <p class="text-cream/60 font-light text-sm leading-relaxed">Browse our live catalogue below. Use the filters to search by brand, model, or price to find exactly what you're looking for.</p>
+          </div>
+          <div class="relative group">
+            <div class="text-brand font-serif text-6xl mb-6 opacity-50 group-hover:opacity-100 transition-opacity">02</div>
+            <h3 class="text-lg font-bold uppercase tracking-widest mb-3">Send a DM</h3>
+            <p class="text-cream/60 font-light text-sm leading-relaxed">Screenshot the pair you want and DM it to us on WhatsApp or Instagram, along with your shoe size.</p>
+          </div>
+          <div class="relative group">
+            <div class="text-brand font-serif text-6xl mb-6 opacity-50 group-hover:opacity-100 transition-opacity">03</div>
+            <h3 class="text-lg font-bold uppercase tracking-widest mb-3">Unbox & Flex</h3>
+            <p class="text-cream/60 font-light text-sm leading-relaxed">Make a secure EFT payment. We'll pack your order within 24 hours and send your tracking details straight to you.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE APP: Catalogue Section -->
+    <section id="catalogue" class="py-24 bg-cream monogram-bg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+          <div>
+            <h2 class="text-4xl font-serif text-dark mb-2">Live Catalogue</h2>
+            <p class="text-dark/50 text-[11px] uppercase tracking-[0.2em] font-medium">Inventory updated daily</p>
+          </div>
+          <div class="inline-flex items-center gap-3 border-b border-dark pb-2">
+            <span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-brand"></span></span>
+            <span class="text-[10px] uppercase tracking-[0.15em] font-bold text-dark">Live Status:</span>
+            <span id="countPill" class="text-[10px] font-serif font-bold text-dark">Loading...</span>
+          </div>
+        </div>
+
+        <!-- Minimalist Filters -->
+        <div class="bg-white border border-dark/10 p-6 mb-12 shadow-sm">
+          <div class="flex flex-col gap-6">
+            <!-- Search Bar -->
+            <div class="relative w-full border-b border-dark/20 focus-within:border-brand transition-colors">
+              <input id="q" type="search" placeholder="Search by brand, model, or colorway (e.g. 'Air Jordan 4', 'Samba')..." class="w-full pl-2 pr-4 py-3 bg-transparent outline-none text-dark font-serif text-lg placeholder:text-dark/30 placeholder:font-sans placeholder:text-sm placeholder:font-light" autocomplete="off" spellcheck="false" />
+            </div>
+
+            <!-- Dropdowns -->
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-6">
+              <div class="flex flex-col gap-2">
+                <label class="text-[9px] font-bold text-dark/50 uppercase tracking-[0.2em]">Brand</label>
+                <select id="brand" class="w-full bg-transparent border-b border-dark/10 pb-2 text-sm font-medium text-dark outline-none appearance-none cursor-pointer hover:border-dark transition-colors rounded-none"></select>
+              </div>
+              <div class="flex flex-col gap-2">
+                <label class="text-[9px] font-bold text-dark/50 uppercase tracking-[0.2em]">Category</label>
+                <select id="category" class="w-full bg-transparent border-b border-dark/10 pb-2 text-sm font-medium text-dark outline-none appearance-none cursor-pointer hover:border-dark transition-colors rounded-none"></select>
+              </div>
+              <div class="flex flex-col gap-2">
+                <label class="text-[9px] font-bold text-dark/50 uppercase tracking-[0.2em]">Model</label>
+                <select id="model" class="w-full bg-transparent border-b border-dark/10 pb-2 text-sm font-medium text-dark outline-none appearance-none cursor-pointer hover:border-dark transition-colors rounded-none"></select>
+              </div>
+              <div class="flex flex-col gap-2">
+                <label class="text-[9px] font-bold text-dark/50 uppercase tracking-[0.2em]">Price</label>
+                <select id="priceFilter" class="w-full bg-transparent border-b border-dark/10 pb-2 text-sm font-medium text-dark outline-none appearance-none cursor-pointer hover:border-dark transition-colors rounded-none">
+                  <option value="all">All Prices</option>
+                  <option value="1300">R1,300</option>
+                  <option value="1400">R1,400</option>
+                  <option value="1500">R1,500</option>
+                  <option value="1600">R1,600</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-2">
+                <label class="text-[9px] font-bold text-dark/50 uppercase tracking-[0.2em]">Sort By</label>
+                <select id="sort" class="w-full bg-transparent border-b border-dark/10 pb-2 text-sm font-medium text-dark outline-none appearance-none cursor-pointer hover:border-dark transition-colors rounded-none">
+                  <option value="model_asc">Model (A–Z)</option>
+                  <option value="model_desc">Model (Z–A)</option>
+                  <option value="brand_asc">Brand (A–Z)</option>
+                  <option value="brand_desc">Brand (Z–A)</option>
+                  <option value="price_asc">Price (Low to High)</option>
+                  <option value="price_desc">Price (High to Low)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2">
+              <div id="resultsHint" class="text-[10px] font-medium text-brand uppercase tracking-widest hidden"></div>
+              <button id="clearBtn" class="ml-auto text-[10px] font-bold uppercase tracking-[0.2em] text-dark/50 hover:text-dark transition-colors flex items-center gap-2">
+                Clear Filters
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Catalogue Grid -->
+        <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-10"></div>
+
+        <!-- Empty State -->
+        <div id="empty" class="hidden py-32 text-center bg-white border border-dark/10 mt-8 shadow-sm">
+          <h3 class="text-3xl font-serif font-light text-dark mb-4">No pairs found</h3>
+          <p class="text-dark/50 mb-10 text-sm font-light max-w-sm mx-auto" id="emptyHintText">Try changing your filters to see more kicks.</p>
+          <button id="emptyClearBtn" class="px-10 py-4 bg-dark text-white text-[10px] uppercase tracking-[0.2em] font-bold border border-dark hover:bg-white hover:text-dark transition-colors duration-500">
+            Clear All Filters
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Minimalist FAQs -->
+    <section id="faq" class="py-24 bg-white border-t border-dark/10">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-serif text-dark mb-12 text-center">Frequently Asked Questions</h2>
+        <div class="divide-y divide-dark/10 border-y border-dark/10">
+          
+          <details class="group [&_summary::-webkit-details-marker]:hidden">
+            <summary class="flex cursor-pointer items-center justify-between py-6 text-dark font-serif text-lg">
+              What is your quality guarantee?
+              <span class="shrink-0 transition duration-300 group-open:-rotate-45 text-brand">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" /></svg>
+              </span>
+            </summary>
+            <div class="pb-6 text-dark/60 font-light text-sm leading-relaxed">
+              Your satisfaction is our absolute top priority. We guarantee top-tier quality for every pair in our catalogue. If you are unhappy with your order for any reason, we make it incredibly easy to get a refund or an exchange. 
+            </div>
+          </details>
+
+          <details class="group [&_summary::-webkit-details-marker]:hidden">
+            <summary class="flex cursor-pointer items-center justify-between py-6 text-dark font-serif text-lg">
+              How long does delivery take?
+              <span class="shrink-0 transition duration-300 group-open:-rotate-45 text-brand">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" /></svg>
+              </span>
+            </summary>
+            <div class="pb-6 text-dark/60 font-light text-sm leading-relaxed">
+              Once your payment clears, we pack and ship within 24 hours. Delivery via Postnet or Courier Guy (to your door or a PUDO locker) usually takes 2-4 working days anywhere in SA.
+            </div>
+          </details>
+
+          <details class="group [&_summary::-webkit-details-marker]:hidden">
+            <summary class="flex cursor-pointer items-center justify-between py-6 text-dark font-serif text-lg">
+              Can I return or exchange my shoes?
+              <span class="shrink-0 transition duration-300 group-open:-rotate-45 text-brand">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" /></svg>
+              </span>
+            </summary>
+            <div class="pb-6 text-dark/60 font-light text-sm leading-relaxed">
+              Yes! Like we said, your satisfaction is guaranteed. We fully support refunds and size exchanges within 7 days of receiving your order, as long as the sneakers are unworn and in their original packaging. Standard shipping fees apply.
+            </div>
+          </details>
+          
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Editorial Modal / Lightbox -->
+  <div id="modal" aria-hidden="true" role="dialog" class="fixed inset-0 z-[100] flex items-center justify-center p-0 sm:p-6">
+    <div class="fixed inset-0 bg-cream/95 backdrop-blur-sm" data-close="true"></div>
+    
+    <div class="modal-panel relative bg-white w-full sm:max-w-6xl h-full sm:h-auto sm:max-h-[90vh] border border-dark/10 flex flex-col shadow-2xl">
+      
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between p-5 border-b border-dark/10 bg-white z-10 shrink-0">
+        <div id="modalTitle" class="w-full flex-1 min-w-0"></div>
+        <button id="closeModalBtn" class="w-10 h-10 flex items-center justify-center border border-dark hover:bg-dark hover:text-white transition-colors text-dark shrink-0 ml-4">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      
+      <!-- Modal Body -->
+      <div class="flex-grow flex flex-col lg:flex-row overflow-hidden bg-[#FAFAFA]">
+        
+        <!-- Main Image Viewer -->
+        <div class="relative w-full lg:w-3/4 flex items-center justify-center p-4 sm:p-10 border-b lg:border-b-0 lg:border-r border-dark/10 bg-white group min-h-[40vh]">
+          <button id="prevImgBtn" class="absolute left-4 p-4 bg-white border border-dark text-dark hover:bg-dark hover:text-white transition-all z-10 opacity-0 group-hover:opacity-100 focus:opacity-100">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M15 19l-7-7 7-7" /></svg>
+          </button>
+          
+          <img id="viewerImg" class="max-w-full max-h-full object-contain transition-all duration-500" alt="Detailed Preview" />
+          
+          <button id="nextImgBtn" class="absolute right-4 p-4 bg-white border border-dark text-dark hover:bg-dark hover:text-white transition-all z-10 opacity-0 group-hover:opacity-100 focus:opacity-100">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+        
+        <!-- Sidebar: Thumbs & CTA -->
+        <div class="w-full lg:w-1/4 p-6 flex flex-col bg-[#FDFDFD] overflow-y-auto">
+          <div class="mb-auto">
+            <h4 class="text-[9px] uppercase tracking-[0.2em] font-bold text-dark/50 mb-4 border-b border-dark/10 pb-2">More Views</h4>
+            <div id="thumbs" class="grid grid-cols-4 lg:grid-cols-2 gap-3 mb-8"></div>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-dark/10">
+            <p class="text-[10px] text-dark/60 font-medium uppercase tracking-[0.1em] mb-4 text-center lg:text-left leading-relaxed">
+             Screenshot this pair and send it to us on WhatsApp to order your size.
+            </p>
+            <a href="https://wa.me/message/QSXVPANGMQIHP1" target="_blank" class="w-full flex items-center justify-center gap-2 px-6 py-4 bg-brand text-white text-[11px] uppercase tracking-[0.2em] font-bold hover:bg-dark transition-colors">
+              Order on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Luxury Footer -->
+  <footer class="bg-dark text-cream py-20 border-t border-dark mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-16">
+        
+        <div class="lg:col-span-2">
+          <h2 class="text-4xl md:text-5xl font-amoresa tracking-tight mb-6">Yanos Kicks</h2>
+          <p class="text-cream/50 max-w-md mb-8 font-light text-sm leading-relaxed">
+            Bringing you the best selection of premium sneakers in Mzansi. Unmatched quality, secure shopping, and top-tier customer service from order to unboxing.
+          </p>
+          <div class="flex items-center gap-4">
+            <a href="https://wa.me/message/QSXVPANGMQIHP1" target="_blank" class="w-12 h-12 border border-cream/20 flex items-center justify-center hover:bg-brand hover:border-brand transition-colors text-cream">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/yanoskicks_za" target="_blank" class="w-12 h-12 border border-cream/20 flex items-center justify-center hover:bg-cream hover:text-dark transition-colors text-cream">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+          </div>
+        </div>
+        
+        <div>
+          <h4 class="text-cream/40 font-bold mb-6 uppercase tracking-[0.2em] text-[10px]">Quick Links</h4>
+          <ul class="space-y-4 font-light text-sm text-cream/80">
+            <li><a href="#catalogue" class="hover:text-brand transition-colors">Shop All Kicks</a></li>
+            <li><a href="#how-it-works" class="hover:text-brand transition-colors">How to Order</a></li>
+            <li><a href="#faq" class="hover:text-brand transition-colors">Shipping & Returns</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="text-cream/40 font-bold mb-6 uppercase tracking-[0.2em] text-[10px]">Contact Us</h4>
+          <ul class="space-y-4 font-light text-sm text-cream/80">
+            <li class="flex items-center gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand"></span>
+              Mon - Sat: 9am - 6pm
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand"></span>
+              Direct Message via IG
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="pt-8 border-t border-cream/10 flex flex-col md:flex-row items-center justify-between gap-4 text-[10px] font-medium uppercase tracking-[0.1em] text-cream/40">
+        <p>© 2024 Yanos Kicks. All rights reserved.</p>
+        <div id="buildInfo">Loading framework...</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Load local catalog data directly -->
+  <script src="./catalogData.js"></script>
+
+  <!-- Application Logic -->
+  <script>
+    /* eslint-disable no-use-before-define */
+
+    const state = {
+      items: [],
+      filtered: [],
+      brands: [],
+      categories: [],
+      models: [],
+      q: "",
+      brand: "all",
+      category: "all",
+      model: "all",
+      priceFilter: "all",
+      sort: "model_asc",
+      modal: { open: false, item: null, index: 0 },
+    };
+
+    const PRICE_RULES = [
+      { brand: "nike", aliases: ["airjordan4", "airjordan3", "jordanmvp", "airjordan1low"], price: 1600 },
+      { brand: "nike", aliases: ["airmaxplustn", "airmax95", "airmaxdn", "airmax1", "airmax90", "airmaxplus3", "airmaxplusdrift", "vomeroroam", "shoxtl", "shoxr4"], price: 1500 },
+      { brand: "nike", aliases: ["metcon6", "freemetcon6", "metcon5", "freemetcon5", "alphafly3", "next3", "vomero18", "zoomxvomero18", "dunk", "airmaxfuryosa", "airforce1", "airforce1low"], price: 1400 },
+      { brand: "nike", aliases: ["courtvisionalta"], price: 1300 },
+      { brand: "adidas", aliases: ["rivalryy3", "y3rivalry", "badbunnycampus"], price: 1500 },
+      { brand: "adidas", aliases: ["adizeroevosl"], price: 1400 },
+      { brand: "adidas", aliases: ["campus00", "campus00s", "gazellebold", "sambaog"], price: 1300 },
+    ];
+
+    const CATEGORY_RULES = [
+      { brand: "nike", aliases: ["airjordan4", "airjordan3", "jordanmvp", "airjordan1low"], category: "Jordan Heritage" },
+      { brand: "nike", aliases: ["airmaxplustn", "airmax95", "airmaxdn", "airmax1", "airmax90", "airmaxplus3", "airmaxplusdrift"], category: "Air Max Series" },
+      { brand: "nike", aliases: ["metcon6", "metcon5", "alphafly3", "vomero18"], category: "Performance" },
+      { brand: "nike", aliases: ["avarover", "dunk", "courtvisionalta", "airmaxfuryosa", "airforce1", "vomeroroam", "shoxtl", "shoxr4"], category: "Modern Lifestyle" },
+      { brand: "adidas", aliases: ["adizeroevosl", "rivalryy3", "y3rivalry"], category: "High Fashion" },
+      { brand: "adidas", aliases: ["badbunnycampus", "campus00", "campus00s", "gazellebold", "sambaog"], category: "Archival Classics" },
+    ];
+
+    const els = {
+      q: document.getElementById("q"),
+      sort: document.getElementById("sort"),
+      brand: document.getElementById("brand"),
+      category: document.getElementById("category"),
+      model: document.getElementById("model"),
+      priceFilter: document.getElementById("priceFilter"),
+      grid: document.getElementById("grid"),
+      empty: document.getElementById("empty"),
+      emptyHintText: document.getElementById("emptyHintText"),
+      countPill: document.getElementById("countPill"),
+      resultsHint: document.getElementById("resultsHint"),
+      clearBtn: document.getElementById("clearBtn"),
+      emptyClearBtn: document.getElementById("emptyClearBtn"),
+      buildInfo: document.getElementById("buildInfo"),
+      heroCount: document.getElementById("heroCount"),
+
+      modal: document.getElementById("modal"),
+      modalTitle: document.getElementById("modalTitle"),
+      closeModalBtn: document.getElementById("closeModalBtn"),
+      prevImgBtn: document.getElementById("prevImgBtn"),
+      nextImgBtn: document.getElementById("nextImgBtn"),
+      viewerImg: document.getElementById("viewerImg"),
+      thumbs: document.getElementById("thumbs"),
+      header: document.getElementById("header"),
+    };
+
+    boot().catch((err) => {
+      console.error(err);
+      els.countPill.textContent = "Offline Mode";
+      els.resultsHint.textContent = "Data connection severed.";
+      els.resultsHint.classList.remove("hidden");
+      if (els.buildInfo) els.buildInfo.textContent = "Index Unavailable";
+    });
+
+    async function boot() {
+      wireEvents();
+      await loadCatalog();
+      hydrateFilters();
+      applyAndRender();
+      
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 20) {
+          els.header.classList.add('shadow-sm', 'bg-cream/95');
+        } else {
+          els.header.classList.remove('shadow-sm', 'bg-cream/95');
+        }
+      });
+    }
+
+    function wireEvents() {
+      els.q.addEventListener("input", () => { state.q = els.q.value || ""; applyAndRender(); });
+      els.brand.addEventListener("change", () => { state.brand = els.brand.value; hydrateModelOptions(); applyAndRender(); });
+      els.category.addEventListener("change", () => { state.category = els.category.value; applyAndRender(); });
+      els.model.addEventListener("change", () => { state.model = els.model.value; applyAndRender(); });
+      els.priceFilter.addEventListener("change", () => { state.priceFilter = els.priceFilter.value; applyAndRender(); });
+      els.sort.addEventListener("change", () => { state.sort = els.sort.value; applyAndRender(); });
+
+      els.clearBtn.addEventListener("click", clearAll);
+      els.emptyClearBtn.addEventListener("click", clearAll);
+
+      els.modal.addEventListener("click", (e) => {
+        if (e.target && e.target.dataset && e.target.dataset.close === "true") closeModal();
+      });
+      els.closeModalBtn.addEventListener("click", closeModal);
+      els.prevImgBtn.addEventListener("click", () => stepModal(-1));
+      els.nextImgBtn.addEventListener("click", () => stepModal(1));
+
+      document.addEventListener("keydown", (e) => {
+        if (!state.modal.open) return;
+        if (e.key === "Escape") closeModal();
+        if (e.key === "ArrowLeft") stepModal(-1);
+        if (e.key === "ArrowRight") stepModal(1);
+      });
+    }
+
+    function clearAll() {
+      state.q = ""; state.brand = "all"; state.category = "all";
+      state.model = "all"; state.priceFilter = "all"; state.sort = "model_asc";
+      els.q.value = ""; els.sort.value = state.sort; els.priceFilter.value = state.priceFilter;
+      hydrateFilters();
+      applyAndRender();
+      document.getElementById('catalogue').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    async function loadCatalog() {
+      if (window.CATALOG_DATA) {
+        processData(window.CATALOG_DATA);
+        return;
+      }
+      try {
+        const res = await fetch("./catalog.json", { cache: "default" });
+        if (res.ok) {
+          const data = await res.json();
+          processData(data);
+          return;
+        }
+      } catch (err) {}
+      throw new Error("Catalog data missing.");
+    }
+
+    function processData(data) {
+      const items = Array.isArray(data.items) ? data.items : [];
+      state.items = items
+        .map(normalizeItem)
+        .filter((x) => x.images.length > 0)
+        .map((x) => ({
+          ...x,
+          cover: x.cover || x.images[0],
+          price: getItemPrice(x),
+          category: getItemCategory(x),
+          search: `${x.brand} ${x.model} ${x.colorway} ${x.variant} ${getItemCategory(x)}`.toLowerCase(),
+        }));
+
+      state.brands = unique(state.items.map((x) => x.brand)).sort(alpha);
+      state.categories = unique(state.items.map((x) => x.category)).sort(alpha);
+      state.models = unique(state.items.map((x) => x.model)).sort(alpha);
+
+      const build = data.build || {};
+      const stamp = build.generatedAt ? `Updated: ${new Date(build.generatedAt).toLocaleDateString()}` : "Preview Catalog";
+      if (els.buildInfo) els.buildInfo.textContent = stamp;
+      if (els.heroCount) els.heroCount.textContent = `${state.items.length || 0}`;
+    }
+
+    function normalizeItem(raw) {
+      const brand = safeText(raw.brand);
+      const model = safeText(raw.model);
+      const colorway = safeText(raw.colorway);
+      const variant = safeText(raw.variant);
+      const images = Array.isArray(raw.images) ? raw.images.map(toUrlPath) : [];
+      const cover = raw.cover ? toUrlPath(raw.cover) : "";
+      return { id: raw.id || `${brand}|${model}|${variant}|${colorway}`.toLowerCase(), brand, model, variant, colorway, images, cover };
+    }
+
+    function toUrlPath(p) { return String(p || "").replaceAll("\\", "/"); }
+
+    function hydrateFilters() {
+      hydrateOptions(els.brand, state.brands, state.brand, "All Brands");
+      state.brand = els.brand.value;
+      hydrateOptions(els.category, state.categories, state.category, "All Categories");
+      state.category = els.category.value;
+      hydrateModelOptions();
+      els.sort.value = state.sort;
+      els.priceFilter.value = state.priceFilter;
+    }
+
+    function hydrateOptions(selectEl, optionsArray, currentValue, allLabel) {
+      selectEl.innerHTML = "";
+      selectEl.appendChild(option("all", allLabel));
+      for (const opt of optionsArray) selectEl.appendChild(option(opt, opt));
+      selectEl.value = optionsArray.includes(currentValue) ? currentValue : "all";
+    }
+
+    function hydrateModelOptions() {
+      const current = state.model;
+      const allowed = state.brand === "all" 
+        ? state.models 
+        : unique(state.items.filter((x) => x.brand === state.brand).map((x) => x.model)).sort(alpha);
+      els.model.innerHTML = "";
+      els.model.appendChild(option("all", "All Models"));
+      for (const m of allowed) els.model.appendChild(option(m, prettyModel(m)));
+      els.model.value = allowed.includes(current) ? current : "all";
+      state.model = els.model.value;
+    }
+
+    function applyAndRender() {
+      const q = (state.q || "").trim().toLowerCase();
+      let list = state.items;
+
+      if (state.brand !== "all") list = list.filter((x) => x.brand === state.brand);
+      if (state.category !== "all") list = list.filter((x) => x.category === state.category);
+      if (state.model !== "all") list = list.filter((x) => x.model === state.model);
+      if (state.priceFilter !== "all") list = list.filter((x) => Number(x.price) === Number(state.priceFilter));
+      if (q) list = list.filter((x) => x.search.includes(q));
+
+      state.filtered = list.slice().sort(sorter(state.sort));
+      renderMeta();
+      renderGrid();
+    }
+
+    function renderMeta() {
+      const total = state.items.length;
+      const shown = state.filtered.length;
+      els.countPill.textContent = `${shown} PAIRS`;
+      if (total === 0) els.emptyHintText.textContent = "Data connection required. Please run powershell indexer.";
+      else if (shown === 0) els.emptyHintText.textContent = "Try changing your filters to see more kicks.";
+    }
+
+    function renderGrid() {
+      els.grid.innerHTML = "";
+      if (state.filtered.length === 0) {
+        els.grid.hidden = true;
+        els.empty.hidden = false;
+        return;
+      }
+      els.grid.hidden = false;
+      els.empty.hidden = true;
+
+      const frag = document.createDocumentFragment();
+      for (const item of state.filtered) frag.appendChild(createCard(item));
+      els.grid.appendChild(frag);
+    }
+
+    function createCard(item) {
+      const el = document.createElement("article");
+      el.className = "group cursor-pointer bg-white border border-dark/10 hover:border-dark transition-all duration-500 flex flex-col editorial-img-wrap shadow-sm hover:shadow-xl";
+      el.tabIndex = 0;
+      el.setAttribute("role", "button");
+      el.addEventListener("click", () => openModal(item));
+      el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") openModal(item); });
+
+      const title = prettyModel(item.model);
+      const subtitle = [prettyLabel(item.colorway), prettyVariant(item.variant)].filter(Boolean).join(" • ");
+      const priceText = item.price ? formatZar(item.price) : "POA";
+      const categoryText = item.category || "Uncategorized";
+
+      el.innerHTML = `
+        <div class="relative w-full aspect-[4/5] bg-[#FDFDFD] flex items-center justify-center p-8 overflow-hidden border-b border-dark/5">
+          <img class="w-full h-full object-contain mix-blend-multiply" src="${escapeAttr(item.cover)}" alt="${escapeAttr(title)}" loading="lazy" />
+          <div class="absolute top-4 left-4 z-10">
+             <span class="inline-block text-dark text-[9px] font-bold uppercase tracking-[0.2em] bg-white/90 backdrop-blur px-2 py-1 border border-dark/10">${escapeHtml(categoryText)}</span>
+          </div>
+        </div>
+        <div class="p-6 flex-grow flex flex-col bg-white">
+          <h3 class="text-xl font-serif text-dark leading-tight group-hover:text-brand transition-colors mb-1.5">${escapeHtml(title)}</h3>
+          <p class="text-[11px] font-light text-dark/50 uppercase tracking-wider line-clamp-2 mb-6">${escapeHtml(subtitle || "—")}</p>
+          <div class="mt-auto flex items-center justify-center border-t border-dark/5 pt-4">
+             <span class="text-[15px] font-serif italic text-dark/80 tracking-wide">${escapeHtml(priceText)}</span>
+          </div>
+        </div>
+      `;
+      return el;
+    }
+
+    function openModal(item) {
+      state.modal.open = true;
+      state.modal.item = item;
+      state.modal.index = 0;
+      els.modal.setAttribute("aria-hidden", "false");
+      
+      const priceText = item.price ? formatZar(item.price) : "POA";
+      
+      els.modalTitle.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 w-full">
+          <div class="truncate font-serif font-light text-xl sm:text-3xl text-dark">
+            <span class="font-bold font-sans text-[10px] tracking-[0.2em] uppercase block mb-1 text-dark/50">${escapeHtml(item.brand)}</span> 
+            ${escapeHtml(prettyModel(item.model))} <span class="italic text-dark/60 ml-1 sm:ml-2 text-lg sm:text-xl">— ${escapeHtml(prettyLabel(item.colorway))}</span>
+          </div>
+          <div class="shrink-0 sm:mr-2">
+             <span class="inline-block text-dark/90 font-serif italic text-xl sm:text-2xl tracking-wide">
+                ${escapeHtml(priceText)}
+             </span>
+          </div>
+        </div>`;
+        
+      renderModalImages();
+      setModalIndex(0);
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      state.modal.open = false;
+      state.modal.item = null;
+      els.modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    function stepModal(delta) {
+      if (!state.modal.item) return;
+      const next = clamp(state.modal.index + delta, 0, state.modal.item.images.length - 1);
+      setModalIndex(next);
+    }
+
+    function setModalIndex(index) {
+      const item = state.modal.item;
+      if (!item) return;
+      state.modal.index = index;
+      els.viewerImg.src = item.images[index] || item.cover;
+
+      const thumbBtns = els.thumbs.children;
+      for (let i = 0; i < thumbBtns.length; i++) {
+        const btn = thumbBtns[i];
+        if (i === index) {
+          btn.classList.add("border-dark");
+          btn.classList.remove("opacity-40", "border-transparent");
+        } else {
+          btn.classList.remove("border-dark");
+          btn.classList.add("opacity-40", "border-transparent");
+        }
+      }
+    }
+
+    function renderModalImages() {
+      const item = state.modal.item;
+      els.thumbs.innerHTML = "";
+      if (!item || item.images.length <= 1) return;
+
+      const frag = document.createDocumentFragment();
+      item.images.forEach((src, idx) => {
+        const b = document.createElement("button");
+        b.className = "w-full aspect-square border transition-all hover:opacity-100 opacity-40 p-1 bg-white";
+        b.addEventListener("click", () => setModalIndex(idx));
+        const img = document.createElement("img");
+        img.className = "w-full h-full object-contain mix-blend-multiply";
+        img.src = src;
+        img.loading = "lazy";
+        b.appendChild(img);
+        frag.appendChild(b);
+      });
+      els.thumbs.appendChild(frag);
+    }
+
+    /* Logic Utilities */
+    function option(value, label) { const o = document.createElement("option"); o.value = value; o.textContent = label; return o; }
+    function sorter(mode) {
+      const by = {
+        model_asc: (a, b) => alpha(a.model, b.model) || alpha(a.brand, b.brand),
+        model_desc: (a, b) => alpha(b.model, a.model) || alpha(b.brand, a.brand),
+        brand_asc: (a, b) => alpha(a.brand, b.brand) || alpha(a.model, b.model),
+        brand_desc: (a, b) => alpha(b.brand, a.brand) || alpha(b.model, a.model),
+        price_asc: (a, b) => Number(a.price || 999999) - Number(b.price || 999999),
+        price_desc: (a, b) => Number(b.price || 0) - Number(a.price || 0),
+      };
+      return by[mode] || by.model_asc;
+    }
+    function alpha(a, b) { return String(a || "").localeCompare(String(b || ""), undefined, { sensitivity: "base" }); }
+    function unique(arr) { return Array.from(new Set(arr.filter(Boolean))); }
+    function safeText(v) { return String(v || "").trim(); }
+    function clamp(n, min, max) { return Math.max(min, Math.min(max, n)); }
+    function escapeHtml(s) { return String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;"); }
+    function escapeAttr(s) { return escapeHtml(s).replaceAll("`", "&#096;"); }
+    function prettyModel(s) { return prettifyWords(String(s || "")).trim(); }
+    function prettyVariant(s) { return prettifyWords(String(s || "").trim().replaceAll("\\", " / ").replaceAll("/", " / ")).replaceAll(/\s+\/\s+/g, " / ").trim(); }
+    function prettyLabel(s) { return titleCase(prettifyWords(String(s || "").trim().replaceAll("-", " ").replaceAll("_", " "))); }
+    function prettifyWords(s) { return String(s || "").replaceAll("_", " ").replaceAll("-", " ").replaceAll(/\s+/g, " ").replaceAll(/([a-z])([A-Z])/g, "$1 $2").replaceAll(/([A-Z])([A-Z][a-z])/g, "$1 $2").replaceAll(/([A-Za-z])(\d)/g, "$1 $2").replaceAll(/(\d)([A-Za-z])/g, "$1 $2"); }
+    function titleCase(s) { return String(s || "").split(" ").filter(Boolean).map((w) => (w.length <= 2 ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1).toLowerCase())).join(" "); }
+    function canonical(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
+    function formatZar(amount) { return `R${Number(amount || 0).toLocaleString("en-ZA")}`; }
+
+    function getItemPrice(item) {
+      const brand = canonical(item.brand);
+      const model = canonical(`${item.model} ${item.variant}`);
+      const color = canonical(item.colorway);
+      if (model.includes("avarover")) return ["creammint", "blacksail", "greyblackorange"].some((x) => color.includes(x)) ? 1400 : 1600;
+      for (const rule of PRICE_RULES) if (rule.brand === brand && rule.aliases.some((a) => model.includes(a))) return rule.price;
+      return null;
+    }
+    function getItemCategory(item) {
+      const brand = canonical(item.brand);
+      const model = canonical(`${item.model} ${item.variant}`);
+      for (const rule of CATEGORY_RULES) if (rule.brand === brand && rule.aliases.some((a) => model.includes(a))) return rule.category;
+      return "Sneakers"; // Changed from "Curated Pair"
+    }
+  </script>
+</body>
+</html>
