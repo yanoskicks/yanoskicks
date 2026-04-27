@@ -87,29 +87,29 @@
 </head>
 <body class="text-dark antialiased selection:bg-brand selection:text-white flex flex-col min-h-screen">
 
-  <!-- Header / Nav (Sticky removed, Mobile layout fixed) -->
+  <!-- Header / Nav (Mobile layout updated: Nav centered, Logo enlarged) -->
   <header class="bg-cream/95 border-b border-dark/10" id="header">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-      <div class="flex items-center justify-between h-16 sm:h-20 md:h-28">
+    <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 relative">
+      <div class="flex items-center justify-between h-20 sm:h-24 md:h-28 gap-2 md:gap-6">
         
-        <!-- Left: Desktop Nav -->
-        <nav class="hidden md:flex items-center gap-8 text-[10px] uppercase tracking-[0.2em] font-bold text-dark/70 flex-1 relative z-20">
-          <a href="#catalogue" class="hover:text-dark transition-colors relative after:content-[''] after:absolute after:-bottom-1.5 after:left-0 after:w-0 after:h-[1px] after:bg-dark hover:after:w-full after:transition-all after:duration-300">Shop</a>
-          <a href="#how-it-works" class="hover:text-dark transition-colors relative after:content-[''] after:absolute after:-bottom-1.5 after:left-0 after:w-0 after:h-[1px] after:bg-dark hover:after:w-full after:transition-all after:duration-300">The Process</a>
-        </nav>
-
-        <!-- Center/Left: Brand (Left on mobile, perfectly centered on desktop) -->
-        <div class="flex items-center justify-start md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 z-10 shrink-0">
+        <!-- Left: Logo -->
+        <div class="flex items-center shrink-0">
           <a href="#" class="flex items-center group">
-            <div class="h-10 sm:h-14 md:h-24 w-auto mix-blend-multiply">
+            <div class="h-14 sm:h-16 md:h-24 w-auto mix-blend-multiply">
               <img class="h-full w-auto object-contain transition-transform duration-500 group-hover:scale-105" src="./Yanoslogo.jpg" alt="Yanos Kicks Logo" onerror="this.onerror=function(){this.onerror=null; this.src='./Yanoslogo.jpeg'}; this.src='./Yanoslogo.png';" />
             </div>
           </a>
         </div>
 
+        <!-- Center: Nav Links -->
+        <nav class="flex items-center justify-center gap-3 sm:gap-6 md:gap-8 text-[8px] sm:text-[9px] md:text-[10px] uppercase tracking-[0.1em] sm:tracking-[0.2em] font-bold text-dark/70 flex-1 whitespace-nowrap overflow-x-auto no-scrollbar">
+          <a href="#catalogue" class="hover:text-dark transition-colors relative after:content-[''] after:absolute after:-bottom-1.5 after:left-0 after:w-0 after:h-[1px] after:bg-dark hover:after:w-full after:transition-all after:duration-300">Shop</a>
+          <a href="#how-it-works" class="hover:text-dark transition-colors relative after:content-[''] after:absolute after:-bottom-1.5 after:left-0 after:w-0 after:h-[1px] after:bg-dark hover:after:w-full after:transition-all after:duration-300">The Process</a>
+          <a href="#faq" class="hover:text-dark transition-colors relative after:content-[''] after:absolute after:-bottom-1.5 after:left-0 after:w-0 after:h-[1px] after:bg-dark hover:after:w-full after:transition-all after:duration-300">FAQ</a>
+        </nav>
+
         <!-- Right: CTA -->
-        <div class="flex items-center justify-end gap-4 sm:gap-8 md:flex-1 relative z-20 shrink-0">
-          <a href="#faq" class="hidden md:block text-[10px] uppercase tracking-[0.2em] font-bold text-dark/70 hover:text-dark transition-colors relative after:content-[''] after:absolute after:-bottom-1.5 after:left-0 after:w-0 after:h-[1px] after:bg-dark hover:after:w-full after:transition-all after:duration-300">FAQ</a>
+        <div class="flex items-center justify-end shrink-0">
           <a href="https://wa.me/message/QSXVPANGMQIHP1" target="_blank" class="inline-flex items-center justify-center gap-2 px-3 py-2 sm:px-5 sm:py-3 md:px-8 md:py-3.5 bg-brand text-white text-[8px] sm:text-[9px] md:text-[11px] uppercase tracking-[0.1em] md:tracking-[0.2em] font-bold border border-brand hover:bg-dark hover:border-dark transition-all duration-500 whitespace-nowrap">
             Chat To Us
           </a>
@@ -472,24 +472,71 @@
       modal: { open: false, item: null, index: 0 },
     };
 
-    const PRICE_RULES = [
-      { brand: "nike", aliases: ["airjordan4", "airjordan3", "jordanmvp", "airjordan1low"], price: 1600 },
-      { brand: "nike", aliases: ["airmaxplustn", "airmax95", "airmaxdn", "airmax1", "airmax90", "airmaxplus3", "airmaxplusdrift", "vomeroroam", "shoxtl", "shoxr4"], price: 1500 },
-      { brand: "nike", aliases: ["metcon6", "freemetcon6", "metcon5", "freemetcon5", "alphafly3", "next3", "vomero18", "zoomxvomero18", "dunk", "airmaxfuryosa", "airforce1", "airforce1low"], price: 1400 },
-      { brand: "nike", aliases: ["courtvisionalta"], price: 1300 },
-      { brand: "adidas", aliases: ["rivalryy3", "y3rivalry", "badbunnycampus"], price: 1500 },
-      { brand: "adidas", aliases: ["adizeroevosl"], price: 1400 },
-      { brand: "adidas", aliases: ["campus00", "campus00s", "gazellebold", "sambaog"], price: 1300 },
-    ];
+    // EXACT MATCH PRICING BASED ON YOUR CATALOG
+    const EXACT_PRICES = {
+      "nikeairjordan1": 1600,
+      "nikeairjordan3": 1600,
+      "nikeairjordan4": 1600,
+      "nikeairjordanmvp": 1600,
+      "adidasrivalryy3": 1500,
+      "adidassambarhinestone": 1500,
+      "nikeairmax1": 1500,
+      "nikeairmax95": 1500,
+      "nikeairmaxdn": 1500,
+      "nikeairmaxdrift": 1500,
+      "nikeairmaxplustn": 1500,
+      "nikeairmaxplustn3": 1500,
+      "nikeairmoreuptempo": 1500,
+      "nikelevisairmax95": 1500,
+      "nikeshoxr4": 1500,
+      "nikeshoxtl": 1500,
+      "nikezoomvomeroroam": 1500,
+      "glencyffelow": 1500,
+      "adidasadizeroevosl": 1400,
+      "nikep6000": 1400,
+      "nikevomero18": 1400,
+      "nikeairforce1": 1400,
+      "nikeairmaxfuryosa": 1400,
+      "nikedunk": 1400,
+      "nikemetcon5": 1400,
+      "nikemetcon6": 1400,
+      "nikemind001": 1400,
+      "nikemind002": 1400,
+      "nikezoomxalphafly3": 1400,
+      "nikeavarover": 1400,
+      "adidascampus00": 1300,
+      "adidasgazellebold": 1300,
+      "adidassambaog": 1300,
+      "nikecourtvisionalta": 1300,
+      "nikecortez": 1300,
+      "suedexl": 1300
+    };
 
-    const CATEGORY_RULES = [
-      { brand: "nike", aliases: ["airjordan4", "airjordan3", "jordanmvp", "airjordan1low"], category: "Jordan Heritage" },
-      { brand: "nike", aliases: ["airmaxplustn", "airmax95", "airmaxdn", "airmax1", "airmax90", "airmaxplus3", "airmaxplusdrift"], category: "Air Max Series" },
-      { brand: "nike", aliases: ["metcon6", "metcon5", "alphafly3", "vomero18"], category: "Performance" },
-      { brand: "nike", aliases: ["avarover", "dunk", "courtvisionalta", "airmaxfuryosa", "airforce1", "vomeroroam", "shoxtl", "shoxr4"], category: "Modern Lifestyle" },
-      { brand: "adidas", aliases: ["adizeroevosl", "rivalryy3", "y3rivalry"], category: "High Fashion" },
-      { brand: "adidas", aliases: ["badbunnycampus", "campus00", "campus00s", "gazellebold", "sambaog"], category: "Archival Classics" },
-    ];
+    // EXACT CATEGORIES BASED ON YOUR CATALOG
+    const EXACT_CATEGORIES = {
+      "nikeairjordan1": "Jordan Heritage",
+      "nikeairjordan3": "Jordan Heritage",
+      "nikeairjordan4": "Jordan Heritage",
+      "nikeairjordanmvp": "Jordan Heritage",
+      "nikeairmax1": "Air Max Series",
+      "nikeairmax95": "Air Max Series",
+      "nikeairmaxdn": "Air Max Series",
+      "nikeairmaxdrift": "Air Max Series",
+      "nikeairmaxplustn": "Air Max Series",
+      "nikeairmaxplustn3": "Air Max Series",
+      "nikelevisairmax95": "Air Max Series",
+      "adidasadizeroevosl": "Performance",
+      "nikevomero18": "Performance",
+      "nikemetcon5": "Performance",
+      "nikemetcon6": "Performance",
+      "nikezoomxalphafly3": "Performance",
+      "adidasrivalryy3": "High Fashion",
+      "adidassambarhinestone": "High Fashion",
+      "adidascampus00": "Archival Classics",
+      "adidasgazellebold": "Archival Classics",
+      "adidassambaog": "Archival Classics",
+      "nikecortez": "Archival Classics"
+    };
 
     const els = {
       q: document.getElementById("q"),
@@ -819,18 +866,13 @@
     function formatZar(amount) { return `R${Number(amount || 0).toLocaleString("en-ZA")}`; }
 
     function getItemPrice(item) {
-      const brand = canonical(item.brand);
-      const model = canonical(`${item.model} ${item.variant}`);
-      const color = canonical(item.colorway);
-      if (model.includes("avarover")) return ["creammint", "blacksail", "greyblackorange"].some((x) => color.includes(x)) ? 1400 : 1600;
-      for (const rule of PRICE_RULES) if (rule.brand === brand && rule.aliases.some((a) => model.includes(a))) return rule.price;
-      return null;
+      const model = canonical(item.model);
+      return EXACT_PRICES[model] || 1500; // 1500 safe fallback if you add a new unlisted model
     }
+
     function getItemCategory(item) {
-      const brand = canonical(item.brand);
-      const model = canonical(`${item.model} ${item.variant}`);
-      for (const rule of CATEGORY_RULES) if (rule.brand === brand && rule.aliases.some((a) => model.includes(a))) return rule.category;
-      return "Sneakers"; // Changed from "Curated Pair"
+      const model = canonical(item.model);
+      return EXACT_CATEGORIES[model] || "Modern Lifestyle"; // Default category
     }
   </script>
 </body>
